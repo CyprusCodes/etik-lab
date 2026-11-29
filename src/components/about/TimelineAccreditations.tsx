@@ -36,6 +36,24 @@ const accreditations = [
     certificate: "/certificates/2024_Katılım Sertifikası.pdf",
     image: getImagePath("/certificates/2024_Katılım Sertifikası.png"),
   },
+  {
+    year: 2026,
+    title: "KBUD Kongre & LAB EXPO 2026",
+    description: "Ulus Kasap Katılım Belgesi",
+    certificate:
+      "/certificates/KBUD-Kongre--LAB-EXPO-2026-Kongre-Katilim-Belgesi-Ulus-Kasap.pdf",
+    image:
+      "/certificates/KBUD-Kongre--LAB-EXPO-2026-Kongre-Katilim-Belgesi-Ulus-Kasap.png",
+  },
+  {
+    year: 2026,
+    title: "KBUD Kongre & LAB EXPO 2026",
+    description: "Harun Avcı Katılım Belgesi",
+    certificate:
+      "/certificates/KBUD-Kongre--LAB-EXPO-2026-Kongre-Katilim-Belgesi-Harun-Avci.pdf",
+    image:
+      "/certificates/KBUD-Kongre--LAB-EXPO-2026-Kongre-Katilim-Belgesi-Harun-Avci.png",
+  },
 ];
 
 const achievements = [
@@ -180,14 +198,16 @@ export const TimelineAccreditations = () => {
             <div className="grid md:grid-cols-2 gap-8">
               {accreditations.map((accreditation, index) => (
                 <div
-                  key={accreditation.year}
+                  key={accreditation.certificate}
                   data-cert-card
                   className="opacity-0 group"
                 >
                   {/* Certificate Image - Clickable */}
                   <div
                     className="relative cursor-pointer"
-                    onClick={() => window.open(accreditation.image, "_blank")}
+                    onClick={() =>
+                      window.open(accreditation.certificate, "_blank")
+                    }
                   >
                     <img
                       src={accreditation.image}
@@ -208,7 +228,7 @@ export const TimelineAccreditations = () => {
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
                         <span className="text-sm font-medium text-foreground flex items-center gap-2">
                           <ExternalLink className="w-4 h-4" />
-                          Büyütmek için tıklayın
+                          PDF belgesini görüntüle
                         </span>
                       </div>
                     </div>
