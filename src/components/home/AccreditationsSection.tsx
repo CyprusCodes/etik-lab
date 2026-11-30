@@ -10,7 +10,7 @@ const accreditations = [
 ];
 
 export function AccreditationsSection() {
-  const containerRef = useAutoScroll(0.5, 'left');
+  const containerRef = useAutoScroll(0.5);
 
   return (
     <section className="relative py-16 md:py-24 overflow-hidden">
