@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -82,7 +82,7 @@ const navigationItems: NavigationItem[] = [
   { label: "Blog", href: "/blog" },
 ];
 
-export function Header() {
+export function Header({ mobileContact }: { mobileContact?: ReactNode }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -244,6 +244,7 @@ export function Header() {
             </Button>
           </div>
 
+          {mobileContact && <div className="ml-auto mr-2 lg:hidden">{mobileContact}</div>}
           {/* Mobile Menu Button */}
           <button
   type="button"
