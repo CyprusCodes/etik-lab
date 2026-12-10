@@ -3,8 +3,16 @@ import { ArrowRight, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blogPosts } from "@/data/blogPosts";
 
+const featuredSlugs = [
+  "alerji-testleri",
+  "hormon-testi",
+  "cinsel-yolla-bulasan-hastaliklar",
+];
+
 export function BlogSection() {
-  const featuredPosts = blogPosts.slice(0, 3);
+  const featuredPosts = featuredSlugs
+    .map((slug) => blogPosts.find((post) => post.slug === slug))
+    .filter((post) => post !== undefined);
 
   return (
     <section className="relative py-20 lg:py-32 bg-gradient-to-b from-white to-blue-50/30 overflow-hidden">

@@ -10,6 +10,7 @@ interface PageHeaderProps {
   description?: string;
   breadcrumbs: BreadcrumbItem[];
   badge?: string;
+  compact?: boolean;
 }
 
 export function PageHeader({
@@ -17,9 +18,10 @@ export function PageHeader({
   description,
   breadcrumbs,
   badge,
+  compact = false,
 }: PageHeaderProps) {
   return (
-    <section className="bg-gradient-to-br from-primary to-primary-dark text-primary-foreground pt-32 pb-16">
+    <section className={`bg-gradient-to-br from-primary to-primary-dark text-primary-foreground ${compact ? "pb-10 pt-28 sm:pb-12 sm:pt-32" : "pt-32 pb-16"}`}>
       <div className="container-wide">
         {/* <BreadcrumbNav items={breadcrumbs} /> */}
         {badge && (
@@ -27,9 +29,15 @@ export function PageHeader({
             {badge}
           </span>
         )}
-        <h1 className="heading-1 mb-4">{title}</h1>
+        <h1 className={compact
+          ? "max-w-5xl text-balance text-[1.75rem] font-bold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem]"
+          : "heading-1 mb-4"}
+        >{title}</h1>
         {description && (
-          <p className="body-large text-primary-foreground/80 max-w-3xl">
+          <p className={compact
+            ? "mt-3 max-w-3xl text-pretty text-base leading-snug text-primary-foreground/90 sm:text-xl"
+            : "body-large text-primary-foreground/80 max-w-3xl"}
+          >
             {description}
           </p>
         )}

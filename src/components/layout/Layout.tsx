@@ -1,19 +1,20 @@
 import { ReactNode } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { FloatingButtons } from "./FloatingButtons";
+import { FloatingButtons, WhatsAppButton } from "./FloatingButtons";
 
 interface LayoutProps {
   children: ReactNode;
+  mobileContactInHeader?: boolean;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, mobileContactInHeader = false }: LayoutProps) {
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      <Header mobileContact={mobileContactInHeader ? <WhatsAppButton compact /> : undefined} />
       <main className="flex-1">{children}</main>
       <Footer />
-      <FloatingButtons />
+      <FloatingButtons desktopOnly={mobileContactInHeader} />
     </div>
   );
 }

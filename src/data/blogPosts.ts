@@ -1,4 +1,11 @@
 import { getImagePath } from "@/utils/assets";
+import { stiPanelIntroduction, stiPanelTitle } from "./stiPanelArticle";
+import { hpvPanelIntroduction, hpvPanelTitle } from "./hpvPanelArticle";
+import { respiratoryPanelExcerpt, respiratoryPanelTitle } from "./respiratoryPanelArticle";
+import { mtbNtmExcerpt, mtbNtmTitle } from "./mtbNtmArticle";
+import { gastroenteritisExcerpt, gastroenteritisTitle } from "./gastroenteritisArticle";
+import { tropicalFeverExcerpt, tropicalFeverTitle } from "./tropicalFeverArticle";
+import { pTau217Excerpt, pTau217Title } from "./pTau217Article";
 
 export type BlogSection = {
   heading: string;
@@ -27,7 +34,7 @@ export type BlogContentBlock =
   | { type: "table"; headers: string[]; rows: string[][]; caption?: string };
 
 export type BlogPostItem = {
-  layout?: "editorial";
+  layout?: "editorial" | "urinary-panel" | "sti-panel" | "hpv-panel" | "respiratory-panel" | "mtb-ntm" | "gastroenteritis-panel" | "tropical-fever-panel" | "p-tau217";
   slug: string;
   title: string;
   subtitle?: string;
@@ -55,7 +62,149 @@ export type BlogPostItem = {
   };
 };
 
+const urinaryPanelIntroduction = "İdrar örneğinde, kültüre gerek kalmadan, patojenlerin DNA'sını çoklu (multipleks) real-time PCR ile aynı anda arayan moleküler bir testtir. ";
+
+// Keep the new panel articles together in source order before the older entries.
 export const blogPosts: BlogPostItem[] = [
+  {
+    layout: "urinary-panel",
+    slug: "idrar-yolu-enfeksiyonlari-paneli",
+    title: "İDRAR YOLU ENFEKSİYONLARI PANELİ ( BİO-Speedy Urinary Tract Infections qPCR Panel )",
+    excerpt: urinaryPanelIntroduction.trimEnd(),
+    image: "/blog/idrar-yolu-enfeksiyonlari-paneli.jpg",
+    date: "",
+    author: "",
+    category: "Enfeksiyonlar",
+    lead: "",
+    sections: [
+      {
+        heading: "1. Bu panel nedir?",
+        blocks: [
+          { type: "paragraph", text: urinaryPanelIntroduction },
+        ],
+      },
+      {
+        heading: "2. Neyi gösterir?",
+        blocks: [
+          { type: "paragraph", text: "Sık görülen üropatojenleri: E. coli, Klebsiella, Proteus, Pseudomonas, Enterococcus, S. saprophyticus ve diğerleri" },
+          { type: "paragraph", text: "Rutin kültürde zor yakalananları: Ureaplasma urealyticum/parvum, C. auris ve diğer Candida türleri" },
+          { type: "paragraph", text: "Birden fazla etkenin aynı anda bulunduğu (polimikrobiyal) enfeksiyonları" },
+        ],
+      },
+      {
+        heading: "3. Neden önemli?",
+        blocks: [
+          { type: "paragraph", text: "Üriner sistem enfeksiyonu tanısında idrar kültürünün duyarlılığı düşüktür.  " },
+          { type: "paragraph", text: "Semptomatik kadınların %25-30'unda kültür negatif çıkar.  " },
+          { type: "paragraph", text: "Standart kültür, E. coli gibi klasik Gram-negatif etkenleri yakalamaya yatkındır.  " },
+          { type: "paragraph", text: "Kaçan polimikrobiyal enfeksiyon klinik sonucu etkiler. Komplike İYE çalışmasında, kültür kolunda tespit edilemeyen polimikrobiyal vakalarda klinik başarısızlık anlamlı derecede yüksekti.  " },
+        ],
+      },
+      {
+        heading: "4. Kimler yaptırmalı? ",
+        blocks: [
+          { type: "paragraph", text: "Tekrarlayan İYE." },
+          { type: "paragraph", text: "Komplike İYE ve piyelonefrit şüphesi" },
+          { type: "paragraph", text: "Semptom var ama kültür negatif olan hastalar" },
+          { type: "paragraph", text: "Tedaviye yanıt vermeyenler" },
+          { type: "paragraph", text: "Gebeler, immünsüpresifler, diyabetikler, yaşlılar" },
+          { type: "paragraph", text: "Kateterli, üroloji girişimi geçirmiş, yatan ve yoğun bakım hastaları" },
+        ],
+      },
+      {
+        heading: "5. Kültüre göre avantajı Nedir?",
+        blocks: [
+          { type: "paragraph", text: "Hız: Pozitif şüpheli örnekte etken 1,5 saatte belirlenir. Kültür günler sürebilir." },
+          { type: "paragraph", text: "Kapsam: Geniş mikrop yelpazesini hedefleyen PCR protokolleri, kültüre göre daha yüksek duyarlılık ve tür çeşitliliği sağlıyor. " },
+          { type: "paragraph", text: "Klinik kanıt: 3395 komplike İYE hastasında PCR'ın bulduğu organizmaların %62,4'ü kültürde yoktu. Kültürün bulup PCR'ın bulamadığı oran ise %9,4'tü. " },
+        ],
+      },
+    ],
+  },
+  {
+    layout: "sti-panel",
+    slug: "cinsel-yolla-bulasan-enfeksiyonlar-paneli",
+    title: stiPanelTitle,
+    excerpt: stiPanelIntroduction,
+    image: "/blog/cinsel-yolla-bulasan-enfeksiyonlar-paneli.webp",
+    date: "",
+    author: "",
+    category: "Cinsel Sağlık",
+    lead: "",
+    sections: [],
+  },
+  {
+    layout: "hpv-panel",
+    slug: "hpv-testi",
+    title: hpvPanelTitle,
+    excerpt: hpvPanelIntroduction,
+    image: "/blog/hpv-testi.webp",
+    date: "",
+    author: "",
+    category: "Cinsel Sağlık",
+    lead: "",
+    sections: [],
+  },
+  {
+    layout: "respiratory-panel",
+    slug: "solunum-yolu-enfeksiyonlari-paneli",
+    title: respiratoryPanelTitle,
+    excerpt: respiratoryPanelExcerpt,
+    image: "/blog/solunum-yolu-enfeksiyonlari-paneli.webp",
+    date: "",
+    author: "",
+    category: "Enfeksiyonlar",
+    lead: "",
+    sections: [],
+  },
+  {
+    layout: "mtb-ntm",
+    slug: "mtb-ntm-qpcr-kiti",
+    title: mtbNtmTitle,
+    excerpt: mtbNtmExcerpt,
+    image: "/blog/mtb-ntm-qpcr-kiti.webp",
+    date: "",
+    author: "",
+    category: "Enfeksiyonlar",
+    lead: "",
+    sections: [],
+  },
+  {
+    layout: "gastroenteritis-panel",
+    slug: "gastrointestinal-enfeksiyonlar-paneli",
+    title: gastroenteritisTitle,
+    excerpt: gastroenteritisExcerpt,
+    image: "/blog/gastrointestinal-enfeksiyonlar-paneli.webp",
+    date: "",
+    author: "",
+    category: "Sindirim Sistemi",
+    lead: "",
+    sections: [],
+  },
+  {
+    layout: "tropical-fever-panel",
+    slug: "tropikal-ates-enfeksiyonlari-paneli",
+    title: tropicalFeverTitle,
+    excerpt: tropicalFeverExcerpt,
+    image: "/blog/tropikal-ates-enfeksiyonlari-paneli.webp",
+    date: "",
+    author: "",
+    category: "Enfeksiyonlar",
+    lead: "",
+    sections: [],
+  },
+  {
+    layout: "p-tau217",
+    slug: "p-tau217-testi",
+    title: pTau217Title,
+    excerpt: pTau217Excerpt,
+    image: "/blog/p-tau217-testi.webp",
+    date: "",
+    author: "",
+    category: "Check-up ve Tarama",
+    lead: "",
+    sections: [],
+  },
 {
   "slug": "alerji-testleri",
   "title": "Alerji Testleri",
@@ -63,7 +212,7 @@ export const blogPosts: BlogPostItem[] = [
   "image": "/blog/alerjitesti.jpg",
   "date": "6 Ekim 2026",
   "author": "Etiklab",
-  "category": "Genel Sağlık",
+  "category": "Check-up ve Tarama",
   "layout": "editorial",
   "lead": "",
   "sections": [
@@ -640,7 +789,7 @@ export const blogPosts: BlogPostItem[] = [
   "image": "/blog/hormontesti.jpg",
   "date": "6 Ekim 2026",
   "author": "Etiklab",
-  "category": "Genel Sağlık",
+  "category": "Hormon ve Metabolizma",
   "layout": "editorial",
   "lead": "",
   "sections": [
@@ -785,7 +934,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/cinsel_hastalik.jpg",
     date: "23 Eylül 2026",
     author: "Etiklab",
-    category: "Enfeksiyon",
+    category: "Cinsel Sağlık",
     lead: "Cinsel yolla bulaşan hastalıklar (CYBH), dünya genelinde genital sistem ve üreme sağlığı üzerinde ciddi etkileri olan enfeksiyonlardır.\n\nBu hastalıkların kontrol altına alınması, hem bireysel olarak hem de toplum sağlığı açısından büyük önem taşır. Ancak, kişisel korunma yöntemleri hakkındaki bilgi eksikliği ve yanlış inanışlar, enfeksiyonların yayılmasına ve sosyal sorunlara yol açabilir. Bu nedenle, erken teşhis ve tedavi için laboratuvar testlerinin kullanılması hayati öneme sahiptir.",
     sections: [
       {
@@ -840,7 +989,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/oral_hastalik.jpg",
     date: "23 Eylül 2026",
     author: "Etiklab",
-    category: "Enfeksiyon",
+    category: "Cinsel Sağlık",
     lead: "Oral seks, cinsel yaşamın yaygın bir parçasıdır. Ancak oral seks sırasında da bazı cinsel yolla bulaşan enfeksiyonlar (CYBE) kişiden kişiye geçebilir. Üstelik bu enfeksiyonların birçoğu herhangi bir belirtiye neden olmadan taşınabilir.\n\nBu nedenle yalnızca belirti bulunmasına göre değerlendirme yapmak her zaman yeterli değildir. Riskli bir temas yaşandıysa uygun zamanda test yaptırmak, kişinin kendi sağlığı ve partnerlerinin sağlığı açısından önem taşır.",
     sections: [
       {
@@ -901,7 +1050,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/koagulasyon.jpg",
     date: "23 Eylül 2026",
     author: "Etiklab",
-    category: "Kan Hastalıkları",
+    category: "Kan Testleri",
     lead: "Koagulasyon testi, kanın pıhtılaşma sürecini ve pıhtılaşma faktörlerinin düzgün çalışıp çalışmadığını değerlendiren laboratuvar incelemesidir.\n\nBu test sayesinde, kanın ne kadar hızlı veya yavaş pıhtılaştığı, kanama veya pıhtılaşma bozukluklarının olup olmadığı belirlenir. Kanama zamanını ölçen protrombin zamanı (PT), aktif parsiyel tromboplastin zamanı (aPTT) ve trombinojen seviyesi gibi parametreler kullanılır. Bu testler, kanama eğilimini veya pıhtı oluşma riskini anlamak ve uygun tedavi planı yapmak için çok önemlidir.",
     sections: [
       {
@@ -957,7 +1106,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/kanser_marker_test.jpg",
     date: "23 Eylül 2026",
     author: "Etiklab",
-    category: "Genel Sağlık",
+    category: "Check-up ve Tarama",
     lead: "Kanser marker testi nedir? Vücutta kanserin varlığını belirlemeye veya hastalığın seyrini takip etmeye yardımcı olan biyokimyasal göstergeleri ölçen bir testtir. Kanser hücreleri tarafından üretilen veya vücudun kanserle mücadele ederken salgıladığı proteinler ve diğer maddeler; kan, idrar veya doku örnekleri üzerinde analiz edilerek değerlendirilir. Bu testler kanserin erken teşhisinde, tedaviye yanıtın izlenmesinde ve hastalığın tekrarlama riskinin belirlenmesinde önemli bir rol oynar.\n\nKanser marker testi nedir? Belirli kanser türleri için spesifik olabilir veya daha genel taramalar için kullanılabilir. Örneğin, PSA (Prostat Spesifik Antijen) prostat kanseri için yaygın olarak kullanılırken CA-125 yumurtalık kanseri, CEA (Karsinoembriyonik Antijen) ise kolorektal ve bazı diğer kanser türleri için bir belirteçtir. Bu testler, doktorların hastalığın ilerlemesini izleyerek uygun tedavi planlarını oluşturmasına yardımcı olur. Ancak marker seviyelerinin yüksek olması her zaman kanser anlamına gelmediği gibi, düşük seviyeler de kanserin olmadığı anlamına gelmez. Bu nedenle, uzman hekimler test sonuçlarını dikkatle değerlendirerek hastanın genel sağlık durumu ve diğer teşhis yöntemleriyle birlikte yorumlar.",
     sections: [
       {
@@ -996,7 +1145,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/veragene.jpg",
     date: "23 Eylül 2026",
     author: "Etiklab",
-    category: "Hamilelik",
+    category: "Gebelik ve Üreme Sağlığı",
     lead: "VERAgene, anöploidi, mikrodelesyonlar ve tek gen hastalıkları için aynı anda tarama yapabilen ilk kapsamlı non-invaziv prenatal testtir. VERAgene tarafından taranan hastalıklar genellikle yaşam kalitesi üzerinde önemli bir etkiye sahip ciddi hastalıklardır.Anöploidi ve mikrodelesyonların tespitini monojenik bozuklukların taranması ile birleştiren VERAgene, potansiyel ebeveynlere kapsamlı bir çözüm sunar.",
     sections: [
       {
@@ -1123,7 +1272,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/kan.webp",
     date: "21 Ağustos 2026",
     author: "Etiklab",
-    category: "Genel Sağlık",
+    category: "Kan Testleri",
     lead:
       "Kan tahlili, kişinin genel sağlık durumunun değerlendirilmesi, çeşitli hastalıkların araştırılması ve doktor tarafından gerekli görülen durumlarda takip süreçlerinin desteklenmesi amacıyla yapılan laboratuvar incelemelerinin genel adıdır.",
     sections: [
@@ -1243,7 +1392,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/spermtesti.webp",
     date: "21 Ağustos 2026",
     author: "Etiklab",
-    category: "Genel Sağlık",
+    category: "Gebelik ve Üreme Sağlığı",
     lead:
       "Sperm sayısı, hareketliliği ve yapısal özelliklerinin değerlendirilmesi",
     sections: [
@@ -1351,7 +1500,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/dvitamini.webp",
     date: "21 Ağustos 2026",
     author: "Etiklab",
-    category: "Genel Sağlık",
+    category: "Hormon ve Metabolizma",
     lead:
       "D vitamini testi, kandaki D vitamini düzeyinin değerlendirilmesi amacıyla yapılan bir laboratuvar testidir.",
     sections: [
@@ -1400,7 +1549,7 @@ export const blogPosts: BlogPostItem[] = [
     image: "/blog/topuktesti.webp",
     date: "21 Ağustos 2026",
     author: "Etiklab",
-    category: "Genel Sağlık",
+    category: "Gebelik ve Üreme Sağlığı",
     lead:
       "Topuk testi, yenidoğan döneminde uygulanan önemli tarama testlerinden biridir. Bebeğin topuğundan alınan birkaç damla kan örneği ile belirli hastalıklar açısından tarama yapılmasına yardımcı olur. Erken dönemde gerçekleştirilen bu taramalar, bazı hastalıkların henüz belirti ortaya çıkmadan fark edilmesine ve gerekli durumlarda ileri değerlendirme yapılmasına olanak sağlayabilir.",
     sections: [
@@ -1611,7 +1760,7 @@ export const blogPosts: BlogPostItem[] = [
   author: "Etiklab",
   category: "Sindirim Sistemi",
   lead:
-    "C-13 üre nefes testi, mideye yerleşebilen Helicobacter pylori bakterisinin tespitinde kullanılan güvenilir ve non-invaziv bir yöntemdir.",
+    "C-13 üre nefes testi, mideye yerleşebilen (Mide Mikrobu) Helicobacter pylori bakterisinin tespitinde kullanılan güvenilir ve non-invaziv bir yöntemdir.",
   sections: [
     {
       heading: "C-13 Üre Nefes Testi Nedir?",
@@ -1668,7 +1817,7 @@ export const blogPosts: BlogPostItem[] = [
   image: "/blog/idraryoluenfeksiyonu.webp",
   date: "1 Temmuz 2026",
   author: "Etiklab",
-  category: "Enfeksiyon",
+  category: "Enfeksiyonlar",
   lead:
     "İdrar yolu enfeksiyonu, üriner sistemi etkileyen ve erken tanı ile yönetilebilen yaygın bir enfeksiyon durumudur.",
   sections: [
@@ -1757,7 +1906,7 @@ bullets: [
     image: getImagePath("blog/labovatuvar-Kopya.png"),
     date: "4 Eylül 2023",
     author: "Etiklab",
-    category: "Genel Sağlık",
+    category: "Check-up ve Tarama",
     lead:
       "Laboratuvar testleri, hastalıkların erken teşhisinde, tedavi sürecinin doğru yönetilmesinde ve genel sağlık durumunun değerlendirilmesinde kritik rol oynar.",
    sections: [
@@ -1853,7 +2002,7 @@ bullets: [
     image: getImagePath("blog/insulin-direnci.png"),
     date: "23 Eylül 2026",
     author: "Etiklab",
-    category: "Diyabet",
+    category: "Hormon ve Metabolizma",
     lead: "En yalın hâliyle insülin direnci, vücuttaki hücrelerin insülin hormonuna verdiği yanıtın azalması olarak tanımlanabilir. Normal koşullarda insülin, kandaki glukozun hücrelerin içine girmesini sağlayarak enerji üretimine katkıda bulunur. Ancak insülin direnci geliştiğinde, insülin kanda yeterli hatta bazen yüksek düzeylerde bulunmasına rağmen, hücreler bu sinyali eskisi kadar etkili algılamaz. Bunun sonucunda glukozun hücre içine geçişi zorlaşabilir ve kan şekeri dengesi etkilenebilir.\n\nİnsülin direnci tek başına bir hastalık olarak değil, daha çok metabolik dengenin zorlanmaya başladığını işaret eden öncü bir tablo olarak değerlendirilir.",
     sections: [
       {
@@ -2006,7 +2155,7 @@ bullets: [
     image: getImagePath("blog/anemi.png"),
     date: "7 Eylül 2023",
     author: "Etiklab",
-    category: "Kan Hastalıkları",
+    category: "Kan Testleri",
     lead:
       "Anemi, kandaki hemoglobin seviyesinin düşmesiyle ortaya çıkan ve vücudun oksijen taşıma kapasitesini etkileyen bir durumdur.",
     sections: [
@@ -2066,7 +2215,7 @@ bullets: [
     image: getImagePath("blog/checkup.png"),
     date: "4 Eylül 2023",
     author: "Etiklab",
-    category: "Genel Sağlık",
+    category: "Check-up ve Tarama",
     lead:
       "Check-up, genel sağlık durumunu değerlendirmek ve hastalıkları erken dönemde fark etmek amacıyla yapılan kapsamlı sağlık taramasıdır.",
     sections: [
@@ -2126,7 +2275,7 @@ bullets: [
     image: getImagePath("blog/diyabet-Kopya.png"),
     date: "4 Eylül 2023",
     author: "Etiklab",
-    category: "Diyabet",
+    category: "Hormon ve Metabolizma",
     lead:
       "Diyabet, kan şekerinin uzun süre yüksek seyretmesiyle ortaya çıkan kronik bir metabolizma hastalığıdır.",
    sections: [
@@ -2183,7 +2332,7 @@ bullets: [
     image: getImagePath("blog/ca0d22eb-85c7-482a-a132-8d8700540c0f.png"),
     date: "4 Eylül 2023",
     author: "Etiklab",
-    category: "Hamilelik",
+    category: "Gebelik ve Üreme Sağlığı",
     lead:
       "Beta HCG, gebelikte yükselen ve gebeliğin erken dönemde değerlendirilmesinde kullanılan önemli bir hormondur.",
     sections: [
@@ -2221,7 +2370,7 @@ bullets: [
     image: getImagePath("blog/troid.png"),
     date: "4 Eylül 2023",
     author: "Etiklab",
-    category: "Tiroid",
+    category: "Hormon ve Metabolizma",
     lead:
       "Tiroid bezinin vücut üzerindeki etkileri, tiroid hastalıkları ve tanıda kullanılan testler hakkında bilinmesi gerekenler.",
    sections: [
@@ -2289,7 +2438,7 @@ bullets: [
     ),
     date: "4 Eylül 2023",
     author: "Etiklab",
-    category: "Enfeksiyon",
+    category: "Cinsel Sağlık",
     lead:
       "HPV, cinsel yolla bulaşabilen yaygın bir virüstür ve bazı türleri uzun vadede sağlık riski oluşturabilir.",
     sections: [

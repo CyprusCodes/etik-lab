@@ -17,20 +17,30 @@ import { blogPosts } from "@/data/blogPosts";
 import { SEO } from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
 import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
+import { UrinaryPanelArticle } from "@/components/blog/UrinaryPanelArticle";
+import { StiPanelContent } from "@/components/blog/StiPanelContent";
+import { HpvPanelContent } from "@/components/blog/HpvPanelContent";
+import { RespiratoryPanelContent } from "@/components/blog/RespiratoryPanelContent";
+import { BlogDetailCover } from "@/components/blog/BlogCover";
+import { BlogContact } from "@/components/blog/BlogContact";
+import { MtbNtmContent } from "@/components/blog/MtbNtmContent";
+import { GastroenteritisContent } from "@/components/blog/GastroenteritisContent";
+import { TropicalFeverContent } from "@/components/blog/TropicalFeverContent";
+import { PTau217Content } from "@/components/blog/PTau217Content";
+
+const panelContentByLayout = {
+  "sti-panel": StiPanelContent,
+  "hpv-panel": HpvPanelContent,
+  "respiratory-panel": RespiratoryPanelContent,
+  "mtb-ntm": MtbNtmContent,
+  "gastroenteritis-panel": GastroenteritisContent,
+  "tropical-fever-panel": TropicalFeverContent,
+  "p-tau217": PTau217Content,
+  "editorial": null,
+  "urinary-panel": null,
+};
 
 const SITE_URL = "https://etiklab.net";
-
-const bottomAlignedHeroSlugs = new Set([
-  "d-vitamini-testi",
-  "kalprotektin-testi",
-  "kan-tahlili",
-]);
-
-const customHeroObjectPositions: Record<string, string> = {
-  "bagirsak-hastaliklari": "object-[center_60%]",
-  "sperm-testi": "object-[center_60%]",
-  "topuk-testi": "object-[center_45%]",
-};
 
 const turkishMonths: Record<string, string> = {
   Ocak: "01",
@@ -138,6 +148,30 @@ const blogCtaMessages: Record<string, string> = {
 const fallbackBlogCtaMessage =
   "Bu içerik hakkında bilgi almak için bizimle iletişime geçebilir veya randevu oluşturabilirsiniz.";
 
+const blogContactTopics: Record<string, string> = {
+  "idrar-yolu-enfeksiyonlari-paneli": "İdrar yolu enfeksiyonları paneli",
+  "cinsel-yolla-bulasan-enfeksiyonlar-paneli": "Cinsel yolla bulaşan enfeksiyonlar paneli",
+  "hpv-testi": "HPV testi ve genotiplendirme",
+  "solunum-yolu-enfeksiyonlari-paneli": "Solunum yolu enfeksiyonları paneli",
+  "mtb-ntm-qpcr-kiti": "MTB/NTM qPCR kiti",
+  "gastrointestinal-enfeksiyonlar-paneli": "Gastrointestinal enfeksiyonlar paneli",
+  "tropikal-ates-enfeksiyonlari-paneli": "Tropikal ateş paneli",
+  "p-tau217-testi": "P-tau217 testi",
+  "alerji-testleri": "Alerji testleri",
+  "hormon-testi": "Hormon testi",
+  "cinsel-yolla-bulasan-hastaliklar": "Cinsel yolla bulaşan hastalıklarla ilgili laboratuvar testleri",
+  "oral-seks-yoluyla-hastalik-bulasir-mi": "Cinsel yolla bulaşan enfeksiyonlarla ilgili laboratuvar testleri",
+  "koagulasyon-testi": "Koagulasyon testi",
+  "kanser-marker-testi": "Kanser marker testi",
+  "veragene-nipt-testi": "VERAgene testi",
+  "kan-tahlili": "Kan tahlili",
+  "bagirsak-hastaliklari": "Bağırsak hastalıklarıyla ilgili laboratuvar testleri",
+  "sperm-testi": "Sperm testi",
+  "kalprotektin-testi": "Kalprotektin testi",
+  "d-vitamini-testi": "D vitamini testi",
+  "topuk-testi": "Topuk testi",
+};
+
 export default function BlogPost() {
   const { slug } = useParams();
   const location = useLocation();
@@ -175,6 +209,14 @@ export default function BlogPost() {
     );
   }
 
+  const PanelContent = post.layout ? panelContentByLayout[post.layout] : null;
+  const isUrinaryPanel = post.layout === "urinary-panel";
+  const usesPanelLayout = isUrinaryPanel || Boolean(PanelContent);
+  const panelNameStart = usesPanelLayout ? post.title.indexOf(" (") : -1;
+  const contactTopic = blogContactTopics[post.slug];
+  const contactMessage = blogCtaMessages[post.slug] ?? (contactTopic
+    ? `${contactTopic} hakkında bilgi almak için bizimle iletişime geçebilir veya randevu oluşturabilirsiniz.`
+    : fallbackBlogCtaMessage);
   const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
   const datePublished = toIsoDate(post.date);
   const imageUrl = post.image ? toAbsolutePublicUrl(post.image) : undefined;
@@ -185,7 +227,7 @@ export default function BlogPost() {
     description: post.excerpt,
     ...(imageUrl && { image: imageUrl }),
     ...(datePublished && { datePublished }),
-    author: post.author,
+    ...(post.author && { author: post.author }),
     publisher: {
       "@type": "Organization",
       name: "Etik Laboratuvarı",
@@ -197,7 +239,7 @@ export default function BlogPost() {
   };
 
   return (
-    <Layout>
+    <Layout mobileContactInHeader={usesPanelLayout}>
       <SEO
         title={blogSeoTitles[post.slug] ?? post.title}
         description={blogSeoDescriptions[post.slug] ?? post.excerpt}
@@ -218,14 +260,15 @@ export default function BlogPost() {
         </script>
       </Helmet>
       <PageHeader
-        title={post.title}
-        description={post.subtitle}
+        compact={usesPanelLayout}
+        title={panelNameStart < 0 ? post.title : post.title.slice(0, panelNameStart)}
+        description={panelNameStart < 0 ? post.subtitle : post.title.slice(panelNameStart)}
         breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
       />
 
       <article className="section-padding bg-gradient-to-b from-white via-blue-50/20 to-white">
-        <div className="container-narrow">
-          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-700 mb-8">
+        <div className={usesPanelLayout ? "container-narrow [&>*]:mx-auto [&>*]:max-w-4xl" : "container-narrow"}>
+          {!usesPanelLayout && <div className="flex flex-wrap items-center gap-4 text-sm text-gray-700 mb-8">
             <span className="flex items-center gap-1">
               <Calendar className="w-4 h-4" /> {post.date}
             </span>
@@ -237,29 +280,14 @@ export default function BlogPost() {
             <span className="px-3 py-1 bg-primary text-white rounded-full text-xs font-semibold shadow-sm">
               {post.category}
             </span>
-          </div>
+          </div>}
 
-          <div className="relative overflow-hidden rounded-3xl mb-10 shadow-xl border border-gray-100 bg-teal-800">
-            {post.image ? <img
-              src={post.image}
-              alt={post.title}
-              className={`w-full h-[410px] md:h-[510px] object-cover ${
-                customHeroObjectPositions[post.slug] ??
-                (bottomAlignedHeroSlugs.has(post.slug)
-                  ? "object-bottom"
-                  : "object-top")
-              }`}
-            /> : <div className="h-[410px] md:h-[510px]" aria-hidden="true" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 text-white">
-              <p className="text-sm font-semibold uppercase tracking-wider mb-2 opacity-90">
-                {post.category}
-              </p>
-              <div className="text-2xl md:text-4xl font-black leading-tight">
-                {post.title}
-              </div>
-            </div>
-          </div>
+          <BlogDetailCover
+            src={post.image}
+            title={post.title}
+            category={usesPanelLayout ? undefined : post.category}
+            wide={!usesPanelLayout}
+          />
 
           {post.lead && <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 md:p-8 mb-10">
             <p className="text-xl text-gray-700 leading-relaxed whitespace-pre-line">{post.lead}</p>
@@ -364,6 +392,7 @@ export default function BlogPost() {
             )}
           </div>}
 
+          {isUrinaryPanel ? <UrinaryPanelArticle sections={post.sections} /> : PanelContent ? <PanelContent /> : (
           <div className={post.layout === "editorial" ? "space-y-10 md:space-y-12" : "space-y-10"}>
             {post.sections.map((section, index) => {
               const Heading = section.headingLevel === 3 ? "h3" : "h2";
@@ -616,6 +645,7 @@ className="group bg-gradient-to-br from-blue-50 to-teal-50/60 border border-blue
               </section>
             );})}
           </div>
+          )}
           {post.faqs && (
             <section className="mt-10 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm md:p-8">
               <h2 className="text-2xl md:text-3xl font-black text-foreground mb-6">
@@ -710,19 +740,7 @@ className="group bg-gradient-to-br from-blue-50 to-teal-50/60 border border-blue
     </div>
   </div>
 )}
-          <div className="mt-8 rounded-2xl border border-gray-100 bg-white shadow-sm p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <p className="text-gray-700 leading-relaxed">
-              {blogCtaMessages[post.slug] ?? fallbackBlogCtaMessage}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-2 shrink-0">
-              <Button asChild size="sm">
-                <Link to="/randevu">Randevu Al</Link>
-              </Button>
-              <Button asChild size="sm" variant="outline">
-                <Link to="/iletisim">İletişim</Link>
-              </Button>
-            </div>
-          </div>
+          <BlogContact message={contactMessage} />
           <div className="flex items-center justify-between mt-12 pt-8 border-t border-border">
             <Button variant="outline" asChild>
               <Link to="/blog">
