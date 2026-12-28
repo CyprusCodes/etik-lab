@@ -1,5 +1,5 @@
 export const pTau217Title = "P-tau217 testi nedir?";
-export const pTau217Excerpt = "P-tau217, Alzheimer hastalığıyla ilişkili beyin patolojisinin değerlendirilmesinde kullanılan, kanda ölçülebilen bir biyobelirteçtir.";
+export const pTau217Excerpt = "P-tau217, Alzheimer (Alzaymır) hastalığıyla ilişkili beyin patolojisinin değerlendirilmesinde kullanılan, kanda ölçülebilen bir biyobelirteçtir.";
 export const pTau217IntroductionFollowup = "P-tau217 düzeyindeki artış, özellikle Alzheimer ile ilişkili amiloid patolojisiyle güçlü bir ilişki gösterir.";
 
 export const pTau217PatientsHeading = "Kimler P-tau217 Testini Yaptırmayı Değerlendirmeli?";

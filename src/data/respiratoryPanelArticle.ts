@@ -14,12 +14,12 @@ export const respiratoryAgentGroups = [
   {
     heading: "Viral Etkenler",
     items: [
-      "- SARS-CoV-2",
-      "- Influenza A",
+      "- SARS-CoV-2 (Corona / Covid)",
+      "- Influenza A (domuz gribi)",
       "- Influenza A H1N1",
       "- Influenza A H1N1-2009",
       "- Influenza A H3",
-      "- Influenza B",
+      "- Influenza B (normal grip)",
       "- Human Coronavirus 229E",
       "- Human Coronavirus OC43",
       "- Human Coronavirus NL63",
@@ -39,7 +39,7 @@ export const respiratoryAgentGroups = [
   {
     heading: "Bakteriyel Etkenler",
     items: [
-      "- Streptococcus pyogenes",
+      "- Streptococcus pyogenes (beta enfeksiyonu)",
       "- Streptococcus pneumoniae",
       "- Legionella pneumophila",
       "- Mycoplasma pneumoniae",
@@ -74,7 +74,7 @@ export const respiratoryClinicalSections = [
   {
     heading: "4. Moleküler Tanı Yaklaşımı",
     paragraphs: [
-      "PCR teknolojisiyle mikroorganizmalara ait özgül genetik materyal araştırılır. Bu yöntem, enfeksiyon etkeninin belirlenmesine ve klinik değerlendirme sürecine katkı sağlar.",
+      "PCR teknolojisiyle mikroorganizmalara ait özgül genetik materyal araştırılır. Bu yöntem, enfeksiyon etkeninin belirlenmesine ve klinik değerlendirme sürecine katkı sağlar. Antijen testi ile karşılaştırıldığında daha duyarlıdır.",
     ],
   },
   {
@@ -99,19 +99,3 @@ export const respiratoryPatients = [
   "- Standart testlerle etkeni belirlenemeyen solunum yolu enfeksiyonu vakaları.",
 ];
 
-export const respiratorySamplesHeading = "Numune Türleri";
-export const respiratorySamples = [
-  "- Boğaz sürüntüsü (Throat Swab)",
-  "- Nazofaringeal sürüntü (Nasopharyngeal Swab)",
-  "- Orofaringeal sürüntü (Oropharyngeal Swab)",
-  "- Kombine nazofaringeal ve orofaringeal sürüntü",
-  "- Oral/tükürük sürüntüsü (Oral/Saliva Swab)",
-  "- Tükürük (Saliva)",
-  "- Gargara örneği (Gargle Sample)",
-  "- Balgam (Sputum)",
-  "- Nazofaringeal aspirat (Nasopharyngeal Aspirate)",
-  "- Bronkoalveolar lavaj (Bronchoalveolar Lavage )",
-];
-
-export const respiratorySampleNote = "Numune seçimi, hastanın klinik bulgularına, şüphelenilen enfeksiyonun anatomik bölgesine ve üreticinin ilgili numune türü için belirlediği kullanım koşullarına göre yapılmalıdır.";
-export const respiratoryPanelConclusion = "Bioeksen Respiratory Tract Infections Panel (BS-RTIP), viral ve bakteriyel etkenleri geniş kapsamlı olarak araştırması, birden fazla enfeksiyon etkeninin aynı panelde değerlendirilmesine olanak sağlaması ve gerçek zamanlı PCR teknolojisini kullanmasıyla solunum yolu enfeksiyonlarının moleküler tanısında kapsamlı bir yaklaşım sunar.";

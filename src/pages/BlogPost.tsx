@@ -83,6 +83,8 @@ function toAbsolutePublicUrl(url: string) {
 }
 
 const blogSeoTitles: Record<string, string> = {
+  "solunum-yolu-enfeksiyonlari-paneli": "Solunum Yolu Enfeksiyonları Paneli | Covid, Corona ve Grip PCR Testi",
+  "p-tau217-testi": "P-tau217 Testi | Alzheimer (Alzaymır) Kan Testi",
   "d-vitamini-testi": "D Vitamini Testi",
   "kan-tahlili": "Kan Tahlili | Kan Testleri Hakkında Bilgi",
   "bagirsak-hastaliklari": "Bağırsak Hastalıkları ve Bağırsak Sağlığı",
@@ -106,6 +108,10 @@ const blogSeoTitles: Record<string, string> = {
 };
 
 const blogSeoDescriptions: Record<string, string> = {
+  "solunum-yolu-enfeksiyonlari-paneli":
+    "Covid (Corona), Influenza A (domuz gribi), Influenza B (normal grip) ve diğer solunum yolu etkenlerini tek panelde araştıran, antijen testi ile karşılaştırıldığında daha duyarlı PCR testi.",
+  "p-tau217-testi":
+    "P-tau217, Alzheimer (Alzaymır) hastalığıyla ilişkili beyin patolojisinin değerlendirilmesinde kullanılan, kanda ölçülebilen bir biyobelirteçtir.",
   "topuk-testi":
     "Topuk Testi (Yenidoğan Tarama Testi), bebeğin topuğundan alınan birkaç damla kanla belirli hastalıkların erken dönemde taranmasına yardımcı olur.",
   "sperm-testi":
