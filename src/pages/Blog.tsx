@@ -50,9 +50,9 @@ const categories = [
 
 // Öne çıkanlar: ilki büyük kart, diğer ikisi yanında küçük kart olarak gösterilir.
 const FEATURED_SLUGS = [
+  "solunum-yolu-enfeksiyonlari-paneli",
   "p-tau217-testi",
   "gastrointestinal-enfeksiyonlar-paneli",
-  "hpv-testi",
 ];
 
 // Uzun teknik başlıklı panel yazıları için listelerde kullanılan kısa başlıklar.
